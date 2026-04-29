@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BD Job Matcher</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+    <div class="container mx-auto p-10 max-w-4xl">
+        <h1 class="text-4xl font-bold mb-5 text-cyan-400">Bangladesh Job AI Matcher</h1>
+        <p class="mb-8 text-slate-400">আপনার সিভি আপলোড করুন এবং দেখুন কোন জবের সাথে কত পার্সেন্ট মিলে যাচ্ছে।</p>
+
+        <form action="/match" method="post" enctype="multipart/form-data" class="bg-slate-800 p-6 rounded-lg border border-slate-700">
+            <input type="file" name="cv" class="block w-full text-sm text-slate-400 mb-4 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-cyan-50 file:text-cyan-700 hover:file:bg-cyan-100">
+            <button type="submit" class="bg-cyan-500 hover:bg-cyan-600 px-6 py-2 rounded-md font-bold transition">ম্যাচিং চেক করুন</button>
+        </form>
+
+        {% if results %}
+        <div class="mt-10 space-y-4">
+            <h2 class="text-2xl font-semibold">আপনার জন্য সেরা জবগুলো:</h2>
+            {% for job in results %}
+            <div class="p-5 bg-slate-800 rounded-lg border-l-4 border-cyan-500 shadow-xl">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-xl font-bold">{{ job.title }}</h3>
+                    <span class="text-2xl font-mono text-cyan-400">{{ job.score }}% Match</span>
+                </div>
+                <a href="{{ job.link }}" target="_blank" class="mt-2 inline-block text-cyan-300 underline">জবটি দেখুন</a>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

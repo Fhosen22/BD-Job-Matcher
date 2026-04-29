@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+selenium
+webdriver-manager
+pypdf2
+scikit-learn
+jinja2
+python-multipart
